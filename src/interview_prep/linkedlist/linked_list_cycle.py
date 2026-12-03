@@ -13,10 +13,10 @@ from interview_prep.linkedlist.list_node import ListNode
 
 
 def has_cycle(head: ListNode | None) -> bool:
-    slow = fast = head
+    slow: ListNode | None = head
+    fast: ListNode | None = head
     while fast is not None and fast.next is not None:
-        assert slow is not None  # slow trails fast, so it is never None here
-        slow = slow.next
+        slow = slow.next if slow is not None else None
         fast = fast.next.next
         if slow is fast:
             return True

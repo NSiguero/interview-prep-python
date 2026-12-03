@@ -24,9 +24,9 @@ def level_order(root: TreeNode | None) -> list[list[int]]:
         for _ in range(len(queue)):
             node = queue.popleft()
             level.append(node.val)
-            if node.left:
+            if node.left is not None:
                 queue.append(node.left)
-            if node.right:
+            if node.right is not None:
                 queue.append(node.right)
         levels.append(level)
     return levels

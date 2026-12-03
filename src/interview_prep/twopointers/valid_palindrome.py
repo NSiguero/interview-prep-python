@@ -4,7 +4,8 @@ Decide whether a string reads the same forwards and backwards when you
 ignore case and skip everything that is not a letter or digit.
 
 Idea: one pointer at each end moving inward, skipping non alphanumeric
-characters, comparing casefolded versions.
+characters, comparing casefolded versions. Meant for ASCII input: characters are folded one at a
+time, so multi-character folds (such as the German sharp s) are not handled.
 
 Time O(n), space O(1).
 """
