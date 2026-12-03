@@ -1,8 +1,23 @@
 # interview-prep-python
 
+[![CI](https://github.com/NSiguero/interview-prep-python/actions/workflows/ci.yml/badge.svg)](https://github.com/NSiguero/interview-prep-python/actions/workflows/ci.yml)
+
 My interview prep notes: 15 classic problems by pattern, each with the idea, complexity and tests.
 
-Python 3.12+, typed, pytest. One module per problem, folders by pattern, one test file each.
+## Quick start
+
+```bash
+docker build -t interview-prep-python . && docker run --rm interview-prep-python
+```
+
+That runs ruff, mypy (strict) and the 82 pytest tests inside the container. Natively (Python 3.12+):
+
+```bash
+python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+pip install -e ".[dev]" && ruff check . && mypy && pytest
+```
+
+Python 3.12+, fully typed, pytest. One module per problem, folders by pattern, one test file each.
 
 ## Problems
 
@@ -24,13 +39,12 @@ Python 3.12+, typed, pytest. One module per problem, folders by pattern, one tes
 | 14 | Top K Frequent Elements | Heap | O(n log k) | O(n) | [src/interview_prep/heap/top_k_frequent.py](src/interview_prep/heap/top_k_frequent.py) |
 | 15 | Coin Change | Dynamic programming | O(amount * coins) | O(amount) | [src/interview_prep/dp/coin_change.py](src/interview_prep/dp/coin_change.py) |
 
-## Run the tests
+## Run the checks
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate     # Windows: .venv\Scripts\activate
-pip install -e ".[dev]"
-pytest
+ruff check . && ruff format --check .   # lint and formatting
+mypy                                    # strict type check of src and tests
+pytest                                  # 82 tests
 ```
 
 ## How I practice
