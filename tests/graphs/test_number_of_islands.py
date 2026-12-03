@@ -35,3 +35,10 @@ def test_does_not_modify_input() -> None:
     grid = make("11", "00")
     count_islands(grid)
     assert grid[0][0] == "1"
+
+
+def test_large_grid_is_fast_and_does_not_recurse() -> None:
+    size = 1000
+    assert count_islands([["1"] * size for _ in range(size)]) == 1
+    checker = [["1" if (r + c) % 2 == 0 else "0" for c in range(size)] for r in range(size)]
+    assert count_islands(checker) == size * size // 2

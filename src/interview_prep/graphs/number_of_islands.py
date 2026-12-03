@@ -16,23 +16,28 @@ def count_islands(grid: list[list[str]]) -> int:
     if not grid or not grid[0]:
         return 0
     rows, cols = len(grid), len(grid[0])
-    visited: set[tuple[int, int]] = set()
+    visited = [[False] * cols for _ in range(rows)]
 
     def sink(start_r: int, start_c: int) -> None:
+        visited[start_r][start_c] = True
         stack = [(start_r, start_c)]
         while stack:
             r, c = stack.pop()
-            if not (0 <= r < rows and 0 <= c < cols):
-                continue
-            if grid[r][c] != "1" or (r, c) in visited:
-                continue
-            visited.add((r, c))
-            stack.extend([(r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)])
+            for nr, nc in ((r + 1, c), (r - 1, c), (r, c + 1), (r, c - 1)):
+                # Check bounds and mark before pushing, so each cell enters the stack once.
+                if (
+                    0 <= nr < rows
+                    and 0 <= nc < cols
+                    and grid[nr][nc] == "1"
+                    and not visited[nr][nc]
+                ):
+                    visited[nr][nc] = True
+                    stack.append((nr, nc))
 
     islands = 0
     for r in range(rows):
         for c in range(cols):
-            if grid[r][c] == "1" and (r, c) not in visited:
+            if grid[r][c] == "1" and not visited[r][c]:
                 islands += 1
                 sink(r, c)
     return islands
