@@ -13,7 +13,7 @@ docker build -t interview-prep-python . && docker run --rm interview-prep-python
 That runs ruff, mypy (strict) and the 82 pytest tests inside the container. Natively (Python 3.12+):
 
 ```bash
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+python -m venv .venv && source .venv/bin/activate   # Windows cmd/PowerShell: .venv\Scripts\activate, Git Bash: source .venv/Scripts/activate
 pip install -e ".[dev]" && ruff check . && mypy && pytest
 ```
 
