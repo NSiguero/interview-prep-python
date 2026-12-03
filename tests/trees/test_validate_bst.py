@@ -30,3 +30,12 @@ def test_duplicates_are_invalid() -> None:
 def test_large_values_and_negatives() -> None:
     assert is_valid_bst(TreeNode(-(2**31), None, TreeNode(2**31 - 1)))
     assert is_valid_bst(TreeNode(-1, TreeNode(-5), TreeNode(3)))
+
+
+def test_degenerate_deep_tree_does_not_recurse() -> None:
+    root = TreeNode(0)
+    node = root
+    for value in range(1, 5000):
+        node.right = TreeNode(value)
+        node = node.right
+    assert is_valid_bst(root)
