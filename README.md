@@ -10,11 +10,11 @@ My interview prep notes: 15 classic problems by pattern, each with the idea, com
 docker build -t interview-prep-python . && docker run --rm interview-prep-python
 ```
 
-That runs ruff, mypy (strict) and the 82 pytest tests inside the container. Natively (Python 3.12+):
+That runs ruff, mypy (strict) and the full pytest suite inside the container. Natively (Python 3.12+):
 
 ```bash
 python -m venv .venv && source .venv/bin/activate   # Windows cmd/PowerShell: .venv\Scripts\activate, Git Bash: source .venv/Scripts/activate
-pip install -e ".[dev]" && ruff check . && mypy && pytest
+pip install -e ".[dev]" && python -m ruff check . && python -m mypy && python -m pytest
 ```
 
 Python 3.12+, fully typed, pytest. One module per problem, folders by pattern, one test file each.
@@ -42,9 +42,9 @@ Python 3.12+, fully typed, pytest. One module per problem, folders by pattern, o
 ## Run the checks
 
 ```bash
-ruff check . && ruff format --check .   # lint and formatting
-mypy                                    # strict type check of src and tests
-pytest                                  # 82 tests
+python -m ruff check . && python -m ruff format --check .   # lint and formatting
+python -m mypy                          # strict type check of src and tests
+python -m pytest                        # full test suite
 ```
 
 ## How I practice
