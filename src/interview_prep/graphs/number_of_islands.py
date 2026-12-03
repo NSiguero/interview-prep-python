@@ -1,7 +1,8 @@
 """Number of Islands (DFS). Similar to LeetCode #200.
 
 A grid of "1" (land) and "0" (water). An island is a group of land cells connected
-horizontally or vertically. Count the islands. The input grid is not modified.
+horizontally or vertically. Count the islands. The input grid is not modified
+and is assumed to be rectangular (every row the same length).
 
 Idea: scan every cell; when an unvisited land cell is found, count one island and
 run a DFS that marks every connected land cell as visited. The DFS uses an explicit

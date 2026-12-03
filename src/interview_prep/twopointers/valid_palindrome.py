@@ -4,7 +4,7 @@ Decide whether a string reads the same forwards and backwards when you
 ignore case and skip everything that is not a letter or digit.
 
 Idea: one pointer at each end moving inward, skipping non alphanumeric
-characters, comparing lowercase versions.
+characters, comparing casefolded versions.
 
 Time O(n), space O(1).
 """
@@ -17,7 +17,7 @@ def is_palindrome(s: str) -> bool:
             left += 1
         while left < right and not s[right].isalnum():
             right -= 1
-        if s[left].lower() != s[right].lower():
+        if s[left].casefold() != s[right].casefold():
             return False
         left += 1
         right -= 1
